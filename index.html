@@ -277,6 +277,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .glass { position: absolute; z-index: 3; right: clamp(40px, 8.33vw, 120px); bottom: clamp(40px, 5vw, 72px); width: clamp(360px, 32.8vw, 472px); margin: 0; padding: 20px 100px 20px 18px; border-radius: 12px; }
   .hero-foot { display: none; }
 }
+/* Pantallas grandes (> 1440 px): el texto se queda en su contenedor de 1440 px, pero el retrato ocupa TODO el ancho (sin franjas a los lados) y el hero
+   crece hasta la altura de la ventana para que la foto conserve su proporción (se recorta abajo, nunca queda un hueco). */
+@media (min-width: 1441px) {
+  .hero-in { min-height: max(859px, min(59.58vw, 100svh)); }
+  .portrait { inset: 0 auto 0 calc(50% - 50vw); width: 100vw; }
+  .portrait img { object-position: var(--pos-d-xl, 50% 0); }
+}
 @media (min-width: 900px) and (max-width: 1180px) { .hero-copy { width: 52%; } .stat span { max-width: 112px; } .stats { gap: 26px; } .glass { width: 320px; right: 40px; padding-right: 88px; } }
 
 /* ---------- Enfoque ---------- */
